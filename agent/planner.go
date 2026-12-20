@@ -770,6 +770,9 @@ func (p *Planner) planOnce(ctx context.Context, taskID int64, as *db.AssetStore,
 	// Deterministic passive vulnerability leads from recorded traffic on declared scope hosts.
 	passiveBlock, passiveShown := p.passiveSignalsBlock(taskID, env)
 	situational += passiveBlock
+	// Deterministic KnowledgePacket roll-up of settled intents and worker debriefs
+	// (falsified claims & adjacent pivots), wrapped as untrusted data.
+	situational += plannerKnowledgePacketBlock(ts, taskID, env)
 	// The main run directory <workDir>/tasks/<taskID>/main; create it first.
 	taskDir := ensureRunDir(p.workDir, taskID, 0)
 	ctx = intercept.WithReviewContext(ctx, taskDir, intercept.ReviewBackground{})
